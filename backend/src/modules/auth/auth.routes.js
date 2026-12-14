@@ -3,8 +3,6 @@ const controller = require('./auth.controller');
 const { validate } = require('../../middleware/validation.middleware');
 const {
   loginSchema,
-  verifyLoginOtpSchema,
-  resendLoginOtpSchema,
   changePasswordSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -18,8 +16,6 @@ const router = express.Router();
 router.post('/login', authLimiter, validate(loginSchema), controller.login);
 router.post('/forgot-password', authLimiter, validate(forgotPasswordSchema), controller.forgotPassword);
 router.post('/reset-password', authLimiter, validate(resetPasswordSchema), controller.resetPassword);
-router.post('/verify-otp', authLimiter, validate(verifyLoginOtpSchema), controller.verifyLoginOtp);
-router.post('/resend-otp', authLimiter, validate(resendLoginOtpSchema), controller.resendLoginOtp);
 router.patch(
   '/change-password',
   authenticateUser,

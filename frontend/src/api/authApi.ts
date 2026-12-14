@@ -6,34 +6,10 @@ export type LoginSession = {
   accessToken: string;
 };
 
-export type LoginOtpChallenge = {
-  requiresOtp: true;
-  challengeId: string;
-  email: string;
-};
-
-export type LoginResult = LoginSession | LoginOtpChallenge;
-
-export function isLoginOtpChallenge(data: LoginResult): data is LoginOtpChallenge {
-  return 'requiresOtp' in data && data.requiresOtp === true;
-}
-
 export const authApi = api.injectEndpoints({
   endpoints: (builder) => ({
-    login: builder.mutation<ApiSuccess<LoginResult>, { email: string; password: string }>({
+    login: builder.mutation<ApiSuccess<LoginSession>, { email: string; password: string }>({
       query: (body) => ({ url: '/auth/login', method: 'POST', data: body }),
-    }),
-    verifyLoginOtp: builder.mutation<
-      ApiSuccess<LoginSession>,
-      { email: string; challengeId: string; code: string }
-    >({
-      query: (body) => ({ url: '/auth/verify-otp', method: 'POST', data: body }),
-    }),
-    resendLoginOtp: builder.mutation<
-      ApiSuccess<LoginOtpChallenge>,
-      { email: string; challengeId: string }
-    >({
-      query: (body) => ({ url: '/auth/resend-otp', method: 'POST', data: body }),
     }),
     forgotPassword: builder.mutation<ApiSuccess<Record<string, never>>, { email: string }>({
       query: (body) => ({ url: '/auth/forgot-password', method: 'POST', data: body }),
@@ -62,8 +38,6 @@ export const authApi = api.injectEndpoints({
 
 export const {
   useLoginMutation,
-  useVerifyLoginOtpMutation,
-  useResendLoginOtpMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
   useChangePasswordMutation,

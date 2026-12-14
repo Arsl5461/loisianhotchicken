@@ -16,35 +16,7 @@ function setSessionCookie(res, result, message = 'Logged in successfully') {
 
 const login = asyncHandler(async (req, res) => {
   const result = await authService.login(req.body);
-  if (result.requiresOtp) {
-    return ApiResponse.success(res, {
-      message: 'A 6-digit sign-in code was sent to your email',
-      data: {
-        requiresOtp: true,
-        challengeId: result.challengeId,
-        email: result.email,
-      },
-    });
-  }
-
   return setSessionCookie(res, result);
-});
-
-const verifyLoginOtp = asyncHandler(async (req, res) => {
-  const result = await authService.verifyLoginOtp(req.body);
-  return setSessionCookie(res, result);
-});
-
-const resendLoginOtp = asyncHandler(async (req, res) => {
-  const result = await authService.resendLoginOtp(req.body);
-  return ApiResponse.success(res, {
-    message: 'A new 6-digit sign-in code was sent to your email',
-    data: {
-      requiresOtp: true,
-      challengeId: result.challengeId,
-      email: result.email,
-    },
-  });
 });
 
 const forgotPassword = asyncHandler(async (req, res) => {
@@ -92,8 +64,6 @@ const me = asyncHandler(async (req, res) => {
 
 module.exports = {
   login,
-  verifyLoginOtp,
-  resendLoginOtp,
   forgotPassword,
   resetPassword,
   changePassword,
